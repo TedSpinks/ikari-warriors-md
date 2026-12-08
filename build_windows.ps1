@@ -162,6 +162,7 @@ if ($MdPlus) {
     $buildArgs += @('--mdplus', '--mame', $mameExe)
 }
 Write-Host ''
+$env:IKARI_WRAPPED = '1'
 & $venvPy @buildArgs
 if ($LASTEXITCODE -ne 0) { Fail 'the build failed (see the messages above).' }
 
@@ -177,3 +178,4 @@ $fs = [System.IO.File]::OpenRead($outP)
 try { $hash = ([BitConverter]::ToString($md5.ComputeHash($fs))).Replace('-', '').ToLower() } finally { $fs.Close() }
 Write-Host ('ROM MD5: ' + $hash)
 Write-Host ('The folder ' + (Join-Path (Get-Location).Path 'ikari_work') + ' holds data extracted from your disk: do not publish it.')
+if ($MdPlus) { Write-Host 'Keep the ROM, the .cue file and the five .wav files together in the same folder.' }

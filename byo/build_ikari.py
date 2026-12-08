@@ -255,6 +255,16 @@ def main():
         run([sys.executable, '-I', os.path.join(W, 'byo/mdtracks.py'), outd, os.path.splitext(os.path.basename(out_rom))[0]], quiet=False, what='MD+ tracks', env=dict(os.environ, IKARI_REN=ren))
         print('    ikari_mdplus_01..05.wav and a .cue named after the ROM are in %s' % outd)
     print('Done. The folder %s holds data extracted from your disk: do not publish it.' % W)
+    if not os.environ.get('IKARI_WRAPPED'):   # the build scripts (macOS, Ubuntu, Windows) list the files themselves; Docker has no script, so list them here
+        listed = [out_rom]
+        if args.mdplus:
+            outd = os.path.dirname(out_rom)
+            listed += [os.path.splitext(out_rom)[0] + '.cue'] + [os.path.join(outd, f) for f in os.listdir(outd) if re.match(r'ikari_mdplus_0\d\.wav$', f)]
+        print('---')
+        for f in sorted(listed):
+            print('%10d  %s' % (os.path.getsize(f), f))
+        if args.mdplus:
+            print('Keep the ROM, the .cue file and the five .wav files together in the same folder.')
 
 
 if __name__ == '__main__':

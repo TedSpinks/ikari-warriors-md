@@ -42,7 +42,7 @@ cd "$WORK"
 extra=""
 if [ "$mdplus" = 1 ]; then extra="--mame $(command -v mame)"; fi
 # shellcheck disable=SC2086
-python3 byo/build_ikari.py "$@" $extra
+IKARI_WRAPPED=1 python3 byo/build_ikari.py "$@" $extra
 
 if [ "$WORK" != "$SRC" ]; then
   d="$(dirname "$out")"
@@ -58,3 +58,4 @@ if [ "$mdplus" = 1 ]; then
 else
   ls -l "$d/$(basename "$out")"
 fi
+if [ "$mdplus" = 1 ]; then echo "Keep the ROM, the .cue file and the five .wav files together in the same folder."; fi
