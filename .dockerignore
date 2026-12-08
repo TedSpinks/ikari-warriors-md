@@ -1,0 +1,17 @@
+# keep everything that is yours out of the image: disks, ROM sets, outputs, work folders
+*.adf
+*.zip
+*.md5
+*.wav
+*.cue
+*.md
+!byo/*.md
+!THIRD_PARTY/*.md
+ikari_work
+.venv
+tools
+renders
+mdplus
+.git
+.github
+ikari_engine_work

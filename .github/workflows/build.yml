@@ -1,0 +1,183 @@
+name: Build
+
+# What this does
+#   Pull request / manual run : builds the engine (the game code) in the pinned container and attaches it to the run.
+#                               Download it, build the finished ROM with it, and put the ROM's MD5 in README.md (see byo/README_BYO.md).
+#   Push to main              : the same, then makes a DRAFT release with the download ZIP (engine included). You publish it yourself.
+# Nothing here ever sees a disk image or a game file: the engine is built from this repository alone.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  engine:
+    runs-on: ubuntu-24.04          # Intel/AMD; Dockerfile.engine is pinned to amd64 as well
+    outputs:
+      sha256: ${{ steps.sum.outputs.sha256 }}
+      version: ${{ steps.files.outputs.version }}
+      ready: ${{ steps.ready.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the files
+        id: files
+        run: |
+          set -eu
+          version=$(tr -d '[:space:]' < VERSION)
+          case "$version" in
+            [0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "::error file=VERSION::VERSION must look like 1.0.0 (found '$version')"; exit 1 ;;
+          esac
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          import os, sys
+          bad = []
+          blocked = ('.adf', '.adz', '.dms', '.zip', '.7z', '.rar', '.gen', '.smd', '.wav', '.cue', '.iso')
+          for root, dirs, files in os.walk('.'):
+              dirs[:] = [d for d in dirs if d not in ('.git',)]
+              for f in files:
+                  p = os.path.join(root, f)
+                  size = os.path.getsize(p)
+                  if f.lower().endswith(blocked):
+                      bad.append('%s: disk, ROM or audio file' % p)
+                  elif size > 400000 and not p.endswith('xgm2tool.jar'):
+                      bad.append('%s: unexpectedly large (%d bytes)' % (p, size))
+                  elif f.endswith('.md') and not f.startswith('README'):
+                      bad.append('%s: looks like a ROM' % p)
+          if bad:
+              print('\n'.join('::error::' + b for b in bad)); sys.exit(1)
+          PY
+          python3 -m compileall -q byo gen scripts
+          for f in *.sh; do bash -n "$f"; done
+          python3 byo/build_ikari.py --help > /dev/null
+
+      - name: Build the engine in the pinned container
+        run: |
+          set -eu
+          docker build -f Dockerfile.engine -t ikari-md-engine .
+          mkdir -p out
+          docker run --rm -v "$PWD/out":/out ikari-md-engine --out /out
+          docker run --rm --entrypoint cat ikari-md-engine /etc/ikari-versions > out/tool-versions.txt
+
+      - name: Check the engine
+        id: sum
+        run: |
+          set -eu
+          python3 - <<'PY'
+          d = open('out/ikari_engine.bin', 'rb').read()
+          assert len(d) == 786432, 'engine has the wrong size: %d' % len(d)
+          assert d[0x100:0x104] == b'SEGA', 'engine has no Mega Drive header'
+          PY
+          sha=$(sha256sum out/ikari_engine.bin | cut -d' ' -f1)
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Engine"
+            echo
+            echo "SHA-256: \`$sha\`"
+            echo
+            echo "Download it from the run's Artifacts, put it in \`engine/\`, build the finished ROM with it and check the MD5 in README.md."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Is the release ready?
+        id: ready
+        run: |
+          set -u
+          problems=""
+          if grep -q 'MD5_NORMAL' README.md; then
+            problems="${problems}README.md still has the MD5_NORMAL placeholder instead of the finished ROM's MD5.\n"
+          elif ! grep -Eq '^\| Normal \| `[0-9a-f]{32}` \|' README.md; then
+            problems="${problems}README.md has no MD5 in the 'Normal' row of the results table.\n"
+          fi
+          recorded=""
+          [ -f engine/engine.sha256 ] && recorded=$(cut -d' ' -f1 engine/engine.sha256)
+          if [ -z "$recorded" ]; then
+            problems="${problems}engine/engine.sha256 is missing: it records the engine the README's MD5 was checked with.\n"
+          elif [ "$recorded" != "${{ steps.sum.outputs.sha256 }}" ]; then
+            problems="${problems}The engine changed since the README's MD5 was checked (engine/engine.sha256 says $recorded). Build the ROM with this engine again, update the MD5 in README.md and engine/engine.sha256.\n"
+          fi
+          if [ -z "$problems" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            printf "$problems" | while IFS= read -r l; do if [ -n "$l" ]; then echo "::warning::$l"; fi; done
+            { echo "### Not ready to release yet"; echo; printf "$problems" | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-${{ github.sha }}
+          path: |
+            out/ikari_engine.bin
+            out/tool-versions.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    needs: engine
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write              # to create the draft release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.engine.outputs.version }}
+    steps:
+      - name: Stop if the README or the engine record is not ready
+        run: |
+          if [ "${{ needs.engine.outputs.ready }}" != "true" ]; then
+            echo "::error::Not releasing: see the 'Is the release ready?' step of the engine job."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine-${{ github.sha }}
+          path: engine-artifact
+
+      - name: Assemble the download
+        run: |
+          set -eu
+          name="ikari-warriors-md-$VERSION"
+          mkdir -p "dist/$name"
+          git archive HEAD | tar -x -C "dist/$name"
+          mkdir -p "dist/$name/engine"
+          cp engine-artifact/ikari_engine.bin "dist/$name/engine/"
+          [ "$(sha256sum "dist/$name/engine/ikari_engine.bin" | cut -d' ' -f1)" = "${{ needs.engine.outputs.sha256 }}" ]
+          python3 "dist/$name/byo/build_ikari.py" --help > /dev/null
+          (cd dist && zip -qr -X "$name.zip" "$name" && sha256sum "$name.zip" > "$name.zip.sha256")
+          echo "NAME=$name" >> "$GITHUB_ENV"
+
+      - name: Make the draft release
+        run: |
+          set -eu
+          tag="v$VERSION"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            if [ "$(gh release view "$tag" --json isDraft -q .isDraft)" = "true" ]; then
+              gh release delete "$tag" --yes
+            else
+              echo "::error::Release $tag is already published. Raise the number in VERSION."; exit 1
+            fi
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null 2>&1; then
+            echo "::error::The tag $tag already exists. Raise the number in VERSION."; exit 1
+          fi
+          cat > notes.md <<EOF
+          Download \`$NAME.zip\`, unzip it and follow the README.
+
+          Engine SHA-256: \`${{ needs.engine.outputs.sha256 }}\`
+          EOF
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Ikari Warriors for Mega Drive $VERSION" \
+            --notes-file notes.md "dist/$NAME.zip" "dist/$NAME.zip.sha256"
+          echo "Draft release $tag created: open the Releases page, check it and publish it." >> "$GITHUB_STEP_SUMMARY"

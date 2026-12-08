@@ -1,0 +1,25 @@
+# Nothing from your own game files should ever be committed.
+# Disk images, ROM sets and Genesis ROMs
+*.adf
+*.adz
+*.dms
+*.zip
+*.7z
+*.gen
+*.smd
+# The ROM the build makes (the root-level .md files are ROMs; README.md is the only real one)
+/*.md
+!/README.md
+# Audio the MD+ build makes
+*.wav
+*.cue
+# The engine is built by the workflow (or by byo/build_engine.py) and comes with the release download
+engine/ikari_engine.bin
+# Working folders and local tools
+ikari_work/
+ikari_engine_work/
+.venv/
+mame/
+__pycache__/
+*.pyc
+.DS_Store
