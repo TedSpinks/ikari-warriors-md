@@ -115,7 +115,7 @@ Every build prints the ROM's size (**786,432 bytes**) and its MD5. With the Flas
 
 | Build | MD5 |
 |---|---|
-| Normal | `MD5_NORMAL` |
+| Normal | `6d5023302219932e7437d8948ad5f78e` |
 
 The results should be the same on macOS, Windows and Linux, and in Docker. Without `ikari.zip` or a Sega ROM, the ROM bytes differ (different font or black logo screen), but the game is otherwise the same.
 
