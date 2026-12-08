@@ -1,0 +1,34 @@
+# Build the game code ("the engine") in a container with every tool version pinned. The release workflow does exactly this; players never need it.
+#   docker build -f Dockerfile.engine -t ikari-md-engine .
+#   docker run --rm -v "$PWD/engine":/out ikari-md-engine --out /out        (writes engine/ikari_engine.bin; no disk image or game files are needed)
+# The compiler's version changes the compiled code (and so the ROM's MD5), so every version here is pinned:
+#  - the base image by digest, and always the Intel/AMD (amd64) one, because only the amd64 Ubuntu archive has dated snapshots
+#    (snapshot.ubuntu.com); on Apple Silicon it runs under emulation (slower, same result);
+#  - every package comes from one dated snapshot of the archive (UBUNTU_SNAPSHOT), so the exact versions stay installable for good.
+# Versions (Ubuntu 24.04.5): clang and LLVM 18.1.3, GNU as (binutils) 2.42, gcc 13.2.0, make 4.3, Python 3.12.3, numpy 1.26.4, scipy 1.11.4, Pillow 10.2.0, OpenJDK 21.
+# To change the compiler on purpose: change UBUNTU_SNAPSHOT, rebuild the engine and play-test it.
+ARG TARGET_PLATFORM=linux/amd64
+FROM --platform=${TARGET_PLATFORM} ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+ARG UBUNTU_SNAPSHOT=20261205T120000Z
+ENV DEBIAN_FRONTEND=noninteractive
+# the snapshot server is https, and the bare Ubuntu image has no certificates: get them from the normal archive first
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN echo "APT::Snapshot \"${UBUNTU_SNAPSHOT}\";" > /etc/apt/apt.conf.d/99snapshot \
+    && apt-get update && apt-get install -y --no-install-recommends \
+        clang=1:18.0-59~exp2 llvm=1:18.0-59~exp2 binutils-m68k-linux-gnu=2.42-4ubuntu2.11 gcc=4:13.2.0-7ubuntu1 make=4.3-4.1build2 \
+        python3=3.12.3-0ubuntu2.1 python3-numpy=1:1.26.4+ds-6ubuntu1 python3-scipy=1.11.4-6build1 python3-pil=10.2.0-1ubuntu1.5 \
+        default-jdk-headless=2:1.21-75+exp1 ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && { command -v llvm-objdump >/dev/null || ln -s "$(ls /usr/bin/llvm-objdump-* | head -1)" /usr/local/bin/llvm-objdump; }
+ENV GAS=/usr/bin/m68k-linux-gnu-as
+# stop the build if the tools are not the ones the engine was made with
+RUN clang --version | grep -q 'version 18.1.3' && m68k-linux-gnu-as --version | head -1 | grep -q ' 2.42'
+
+# Write down exactly what is installed (read it with:  docker run --rm --entrypoint cat ikari-md-engine /etc/ikari-versions)
+RUN { . /etc/os-release; echo "os: $PRETTY_NAME"; echo "snapshot: ${UBUNTU_SNAPSHOT}"; \
+      dpkg-query -W -f='${Package}=${Version}\n' clang llvm binutils-m68k-linux-gnu gcc make python3 python3-numpy python3-scipy python3-pil default-jdk-headless 2>/dev/null; \
+      clang --version | head -1; m68k-linux-gnu-as --version | head -1; llvm-objdump --version | head -2; \
+    } > /etc/ikari-versions && cat /etc/ikari-versions && javac -version
+COPY . /ikari
+WORKDIR /data
+ENTRYPOINT ["python3", "/ikari/byo/build_engine.py", "--work", "/tmp/ikari_engine_work"]

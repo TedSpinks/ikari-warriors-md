@@ -1,0 +1,519 @@
+{
+"disk_sha1": "13bc8fe4c35ed69cb55c651da21989ee593d4209",
+"items": {
+"ram_013114": {
+"pieces": [
+[
+49068,
+60
+]
+],
+"length": 60,
+"sha1_reference": "130c5e1805b0414d74a584928454e8d708a37737",
+"sha1_from_disk": "130c5e1805b0414d74a584928454e8d708a37737",
+"bytes_not_on_disk": 0,
+"ram_addr": 78100
+},
+"ram_013d88": {
+"pieces": [
+[
+52248,
+98
+]
+],
+"length": 98,
+"sha1_reference": "3d2d263aa94ec804b679e6a7715718f86de69a7c",
+"sha1_from_disk": "3d2d263aa94ec804b679e6a7715718f86de69a7c",
+"bytes_not_on_disk": 0,
+"ram_addr": 81288
+},
+"ram_013f80": {
+"pieces": [
+[
+52794,
+167
+]
+],
+"length": 167,
+"sha1_reference": "24663f8c025c6587ea3c504b5a763872f6a244d7",
+"sha1_from_disk": "24663f8c025c6587ea3c504b5a763872f6a244d7",
+"bytes_not_on_disk": 0,
+"ram_addr": 81792
+},
+"ram_01fd68": {
+"pieces": [
+[
+-1,
+34
+],
+[
+409920,
+10
+],
+[
+409930,
+31,
+"not in the reference"
+],
+[
+239292,
+8
+],
+[
+239300,
+3,
+"not in the reference"
+],
+[
+409920,
+10
+],
+[
+409930,
+42,
+"not in the reference"
+],
+[
+409938,
+10
+],
+[
+409948,
+14,
+"not in the reference"
+],
+[
+351644,
+8
+],
+[
+351652,
+20,
+"not in the reference"
+],
+[
+409920,
+10
+],
+[
+409930,
+20,
+"not in the reference"
+],
+[
+406748,
+3456
+],
+[
+247741,
+67
+],
+[
+410271,
+22387
+],
+[
+223744,
+12015
+],
+[
+227618,
+8
+],
+[
+227626,
+10,
+"not in the reference"
+],
+[
+232202,
+9
+],
+[
+232211,
+2,
+"not in the reference"
+],
+[
+232213,
+10
+],
+[
+235798,
+114
+]
+],
+"length": 38298,
+"sha1_reference": "e9d0401188311672d0332dbacb8ce46d833570b6",
+"sha1_from_disk": "6948b484e6bb24939b78c1ba1150a6200e75b3b1",
+"bytes_not_on_disk": 176,
+"ram_addr": 130408
+},
+"ram_036a12": {
+"pieces": [
+[
+-1,
+1
+],
+[
+153601,
+39423
+]
+],
+"length": 39424,
+"sha1_reference": "42ae78a4a2765f6946aed6c5614c6cf0723ede28",
+"sha1_from_disk": "42ae78a4a2765f6946aed6c5614c6cf0723ede28",
+"bytes_not_on_disk": 1,
+"ram_addr": 223762
+},
+"ram_042b88": {
+"pieces": [
+[
+-1,
+1
+],
+[
+209409,
+959
+]
+],
+"length": 960,
+"sha1_reference": "3a4e7341f6c4a253bce05722b13ffd7ef6f2c26b",
+"sha1_from_disk": "1e4db1bf2a59fc29dc849a2e7be186c0946c5335",
+"bytes_not_on_disk": 1,
+"ram_addr": 273288
+},
+"ram_043088": {
+"pieces": [
+[
+210688,
+12800
+],
+[
+329728,
+6720
+]
+],
+"length": 19520,
+"sha1_reference": "9d052bab5e34cd97732d5a5bc5285a83a212be30",
+"sha1_from_disk": "9d052bab5e34cd97732d5a5bc5285a83a212be30",
+"bytes_not_on_disk": 0,
+"ram_addr": 274568
+},
+"ram_047e08": {
+"pieces": [
+[
+337216,
+3520
+]
+],
+"length": 3520,
+"sha1_reference": "24b49a9c1a6a212ec7dee237b2598fae390cef5a",
+"sha1_from_disk": "24b49a9c1a6a212ec7dee237b2598fae390cef5a",
+"bytes_not_on_disk": 0,
+"ram_addr": 294408
+},
+"ram_048d08": {
+"pieces": [
+[
+341056,
+3520
+]
+],
+"length": 3520,
+"sha1_reference": "c63353ec64fe35307299aa6e9e7252f435f675f2",
+"sha1_from_disk": "c63353ec64fe35307299aa6e9e7252f435f675f2",
+"bytes_not_on_disk": 0,
+"ram_addr": 298248
+},
+"ram_049b68": {
+"pieces": [
+[
+344736,
+1920
+]
+],
+"length": 1920,
+"sha1_reference": "a4206e95c81d9df707d2d7660d53cbd593df0cc7",
+"sha1_from_disk": "a4206e95c81d9df707d2d7660d53cbd593df0cc7",
+"bytes_not_on_disk": 0,
+"ram_addr": 301928
+},
+"ram_04a388": {
+"pieces": [
+[
+266400,
+800
+]
+],
+"length": 800,
+"sha1_reference": "7db9a5a08811bc5897066efd2a43f3bbc6079e39",
+"sha1_from_disk": "7db9a5a08811bc5897066efd2a43f3bbc6079e39",
+"bytes_not_on_disk": 0,
+"ram_addr": 304008
+},
+"ram_04a748": {
+"pieces": [
+[
+267360,
+1440
+]
+],
+"length": 1440,
+"sha1_reference": "41dcb7e06357b1782ae2213a88c11bec141dd238",
+"sha1_from_disk": "41dcb7e06357b1782ae2213a88c11bec141dd238",
+"bytes_not_on_disk": 0,
+"ram_addr": 304968
+},
+"ram_04ad88": {
+"pieces": [
+[
+268960,
+320
+]
+],
+"length": 320,
+"sha1_reference": "30f3dc8beb47f08fa3851aa81b3787bcaf7f60a0",
+"sha1_from_disk": "30f3dc8beb47f08fa3851aa81b3787bcaf7f60a0",
+"bytes_not_on_disk": 0,
+"ram_addr": 306568
+},
+"ram_04af68": {
+"pieces": [
+[
+269440,
+640
+]
+],
+"length": 640,
+"sha1_reference": "30077a6283141d88b185036e50e6c22f9855c184",
+"sha1_from_disk": "30077a6283141d88b185036e50e6c22f9855c184",
+"bytes_not_on_disk": 0,
+"ram_addr": 307048
+},
+"ram_04b288": {
+"pieces": [
+[
+270240,
+6400
+]
+],
+"length": 6400,
+"sha1_reference": "8d8ee0f7ab5befea4422f783bdb3cb6ef44232ea",
+"sha1_from_disk": "8d8ee0f7ab5befea4422f783bdb3cb6ef44232ea",
+"bytes_not_on_disk": 0,
+"ram_addr": 307848
+},
+"ram_04d308": {
+"pieces": [
+[
+278912,
+12160
+]
+],
+"length": 12160,
+"sha1_reference": "58c2c03d3817500c30b4295603b30a62eef323f3",
+"sha1_from_disk": "58c2c03d3817500c30b4295603b30a62eef323f3",
+"bytes_not_on_disk": 0,
+"ram_addr": 316168
+},
+"ram_050468": {
+"pieces": [
+[
+317920,
+160
+]
+],
+"length": 160,
+"sha1_reference": "306c4147605aeb48d0fd201c6488f033f0af20ec",
+"sha1_from_disk": "306c4147605aeb48d0fd201c6488f033f0af20ec",
+"bytes_not_on_disk": 0,
+"ram_addr": 328808
+},
+"ram_050648": {
+"pieces": [
+[
+318400,
+160
+]
+],
+"length": 160,
+"sha1_reference": "e4f04181329c184afaa725fbd8b97e9014f4bec0",
+"sha1_from_disk": "e4f04181329c184afaa725fbd8b97e9014f4bec0",
+"bytes_not_on_disk": 0,
+"ram_addr": 329288
+},
+"ram_050788": {
+"pieces": [
+[
+318720,
+5760
+]
+],
+"length": 5760,
+"sha1_reference": "c54d933e7808c923a6ff84f39104e6484df47119",
+"sha1_from_disk": "c54d933e7808c923a6ff84f39104e6484df47119",
+"bytes_not_on_disk": 0,
+"ram_addr": 329608
+},
+"ram_055a08": {
+"pieces": [
+[
+347136,
+7200
+],
+[
+301568,
+15840
+]
+],
+"length": 23040,
+"sha1_reference": "25dd8e8f190d33f5d5d387f6ed569c37b98263e2",
+"sha1_from_disk": "25dd8e8f190d33f5d5d387f6ed569c37b98263e2",
+"bytes_not_on_disk": 0,
+"ram_addr": 350728
+},
+"ram_05ca88": {
+"pieces": [
+[
+360576,
+5760
+],
+[
+366592,
+11520
+],
+[
+378368,
+11520
+],
+[
+433152,
+17280
+],
+[
+450560,
+5760
+]
+],
+"length": 51840,
+"sha1_reference": "64c049a38e4004c096a1ad6cb0880c7a91c6fe72",
+"sha1_from_disk": "64c049a38e4004c096a1ad6cb0880c7a91c6fe72",
+"bytes_not_on_disk": 0,
+"ram_addr": 379528
+},
+"terrain_map_level1.bin": {
+"pieces": [
+[
+432632,
+26
+],
+[
+223744,
+12142
+]
+],
+"length": 12168,
+"sha1_reference": "67faeafb32ee038413888079dd1709fc15a8bd27",
+"sha1_from_disk": "67faeafb32ee038413888079dd1709fc15a8bd27",
+"bytes_not_on_disk": 0
+},
+"tiles_set2.bin": {
+"pieces": [
+[
+236032,
+29824
+],
+[
+265856,
+1,
+"not in the reference"
+],
+[
+153601,
+3
+]
+],
+"length": 29828,
+"sha1_reference": "9b6cb8600c0f2f719db7c048fb999384710f89a1",
+"sha1_from_disk": "8a2e8a94ad7018fd787d82e6b7e601b485d29b8a",
+"bytes_not_on_disk": 1
+},
+"spawn_script_full.bin": {
+"pieces": [
+[
+49160,
+1892
+],
+[
+51052,
+2,
+"not in the reference"
+],
+[
+3341,
+2
+]
+],
+"length": 1896,
+"sha1_reference": "9fd5964008c3361d9520fac2e78a75ec9b039329",
+"sha1_from_disk": "245146134c81e49a891e077f5289aef29eb9ff9b",
+"bytes_not_on_disk": 2
+},
+"walkable_set2.bin": {
+"pieces": [
+[
+52145,
+98
+]
+],
+"length": 98,
+"sha1_reference": "45728b9f0067f578714d610a7bd77e0de6abf5fc",
+"sha1_from_disk": "45728b9f0067f578714d610a7bd77e0de6abf5fc",
+"bytes_not_on_disk": 0
+},
+"hud_font": {
+"pieces": [
+[
+132608,
+2816
+]
+],
+"length": 2816,
+"sha1_reference": "ff4105abe8e0e9ed13654115cf34a40882b55469",
+"sha1_from_disk": "ff4105abe8e0e9ed13654115cf34a40882b55469",
+"bytes_not_on_disk": 0,
+"ram_addr": 168746
+},
+"cutscene_frames": {
+"pieces": [
+[
+390144,
+4320
+]
+],
+"length": 4320,
+"sha1_reference": "38713ba93e2ebf0490b0d9fffbca0af877af19ba",
+"sha1_from_disk": "38713ba93e2ebf0490b0d9fffbca0af877af19ba",
+"bytes_not_on_disk": 0
+},
+"pic_crash_scene": {
+"kind": "packbits_picture",
+"offset": 135680,
+"length": 17894,
+"sha1_from_disk": "11dbd5637989ebb547b3660cea0fec96b94ad2dd"
+},
+"pic_title": {
+"kind": "packbits_picture",
+"offset": 194560,
+"length": 14536,
+"sha1_from_disk": "351f36b1bcc20996cdabe7e9a5ebeba8da29c411"
+},
+"pic_cutscene": {
+"kind": "packbits_picture",
+"offset": 394752,
+"length": 11420,
+"sha1_from_disk": "6abf0ab329d40881f69a20e0bb2f43a9b4de51b2"
+}
+}
+}

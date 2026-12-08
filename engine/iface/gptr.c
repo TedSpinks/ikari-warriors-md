@@ -1,0 +1,10 @@
+#include "gdata.h"
+extern const u16 arr_pal0[],arr_pal1[],arr_pal2[],arr_pal3[],arr_t2c[],arr_map[]; extern const u32 arr_terrain[],arr_spr[],arr_font[],arr_font_g[]; extern const u16 arr_spawn[]; extern const u8 arr_raw[],arr_attr[]; extern const u16 arr_fort[]; extern const u16 arr_walls[]; extern const u16 arr_seg[]; extern const u16 arr_pt_hdr[],arr_pt_run[],arr_pt_nfr[]; extern const u32 arr_pt_data[]; extern const u32 arr_torso[],arr_gren[],arr_expl[],arr_hull[],arr_tur[],arr_burn[],arr_legs[],arr_hb[],arr_gc[]; extern const u8 arr_endtxt[];
+/* absolute pointers: code reaches big data through these (clang only emits 16-bit PC-relative addressing) */
+const u16 *const pal0=arr_pal0; const u16 *const pal1=arr_pal1; const u16 *const pal2=arr_pal2; const u16 *const pal3=arr_pal3; const u16 *const tile2cell=arr_t2c;
+const u16 *const levelmap=arr_map; const u32 *const terrain_cells=arr_terrain; const u32 *const spr_cells=arr_spr; const u32 *const font_cells=arr_font; const u32 *const font_cells_g=arr_font_g; const u16 *const spawn_tab=arr_spawn; const u8 *const raw_map=arr_raw; const u8 *const tile_attr=arr_attr; const u16 *const wall_tab=arr_walls; const u16 *const seg_tab=arr_seg; const u16 *const fort_tab=arr_fort;
+const u32 *const hb_cells=arr_hb; const u32 *const gc_cells=arr_gc; const u8 *const end_txt=arr_endtxt; const u32 *const torso_cells=arr_torso; const u32 *const hull_cells=arr_hull; const u32 *const tur_cells=arr_tur; const u32 *const burn_cells=arr_burn; const u32 *const legs_cells=arr_legs; const u32 *const gren_cells=arr_gren; const u32 *const expl_cells=arr_expl; const u16 *const pt_hdr=arr_pt_hdr; const u16 *const pt_run=arr_pt_run; const u16 *const pt_nfr=arr_pt_nfr; const u32 *const pt_data=arr_pt_data;
+const u16 gpose_t[9]={S_GT_UL,S_GT_UP,S_GT_UR,S_GT_L,S_BST,S_GT_R,S_BSL,S_BST,S_BSR};
+const u16 gpose_l[9]={S_GL_UL,S_GL_UP,S_GL_UR,S_GL_L,S_BLS,S_GL_R,S_BLSL,S_BLS,S_BLSR};
+const u16 zpose_t[9]={S_ZT_U,S_ZT_U,S_ZT_U,S_ZT_L,S_ZT_D,S_ZT_R,S_ZT_D,S_ZT_D,S_ZT_D};
+const u16 zpose_l[9]={S_ZL_U,S_ZL_U,S_ZL_U,S_ZL_L,S_ZL_D,S_ZL_R,S_ZL_D,S_ZL_D,S_ZL_D};

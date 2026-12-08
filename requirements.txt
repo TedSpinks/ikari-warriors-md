@@ -1,0 +1,5 @@
+# Python packages for building the ROM (the build scripts install these into a private environment).
+# Ranges, not exact versions: the build was checked with several versions of each (Linux, macOS, Windows) and gave the same ROM every time.
+numpy>=1.24,<3
+scipy>=1.10,<2
+pillow>=10,<13
