@@ -35,5 +35,9 @@ if [ "$mdplus" = 1 ]; then extra="--mame $(command -v mame)"; fi
 python3 byo/build_ikari.py "$@" $extra
 
 echo "---"
-ls -l "$out"
-if [ "$mdplus" = 1 ]; then ls -l "$(dirname "$out")"/ikari_mdplus_0*.wav "${out%.*}.cue"; fi
+d="$(dirname "$out")"
+if [ "$mdplus" = 1 ]; then
+  ls -l "$d/$(basename "$out")" "$d/$(basename "${out%.*}").cue" "$d"/ikari_mdplus_0*.wav
+else
+  ls -l "$d/$(basename "$out")"
+fi

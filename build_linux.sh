@@ -51,5 +51,10 @@ if [ "$WORK" != "$SRC" ]; then
   echo "results copied to $SRC"
 fi
 echo "---"
-ls -l "$SRC/$out"
-if [ "$mdplus" = 1 ]; then ls -l "$SRC/$(dirname "$out")"/ikari_mdplus_0*.wav "$SRC/${out%.md}.cue"; fi
+cd "$SRC"
+d="$(dirname "$out")"
+if [ "$mdplus" = 1 ]; then
+  ls -l "$d/$(basename "$out")" "$d/$(basename "${out%.md}").cue" "$d"/ikari_mdplus_0*.wav
+else
+  ls -l "$d/$(basename "$out")"
+fi
