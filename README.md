@@ -4,21 +4,21 @@
 
 ## About the project
 
-*Ikari Warriors* is a fantastic arcade game, but it was designed to eat quarters. Its punishing difficulty is part of what makes it work in the arcade, but at home it can get in the way of the fun. A good home conversion needs to strike a different balance.
+*Ikari Warriors* is a fantastic arcade game, but it was designed to eat quarters. Its punishing difficulty is part of what made it work in the arcade, but at home it can get in the way of the fun. A good home conversion needs to strike a different balance.
 
-The **Amiga version** is widely regarded as the best home conversion: it looks remarkably close to the arcade original, but its difficulty is better balanced for home play, making it a much more enjoyable experience.
+The **Amiga version** is often regarded as the best home conversion: it looks remarkably close to the arcade original, but its difficulty is better balanced for home play, making it a much more enjoyable experience.
 
-But being a computer game from 1987 came with compromises. The game was designed around the one-button joysticks of the era, and disk loading between screens meant that the title screen, high-score table and attract mode were reduced to the bare essentials. Two of the arcade's music tracks were also missing.
+Of course, computer games in 1987 came with compromises. The game was designed around the one-button joysticks of the era, and disk loading between screens meant that the title screen, high-score table and attract mode were reduced to the bare essentials. Two of the arcade's music tracks were also missing.
 
-This project takes the Amiga version as its foundation, preserving what made it great while restoring many of the features that were missing from the original conversion:
+This project takes the Amiga version as its foundation, preserving what made it great while restoring missing arcade features and introducing a number of other improvements. Some of the highlights include:
 
 -   **Modernized controls:** Full support for 3-button and 6-button Genesis controllers, including a Xeno Crisis-style twin-stick control scheme.
 -   **Enhanced resolution:** The playfield now uses the Genesis' full 224-line vertical resolution, up from 192 lines in the original Amiga version. This 17% increase brings it much closer to the arcade original's 256-line playfield, without changing game logic or gameplay.
 -   **Arcade presentation:** The original arcade intro, its high-score table and a fully featured attract mode.
--   **Two soundtracks:** Features the complete Amiga and arcade soundtracks, including two arcade tracks that were omitted from the original Amiga version.
--   **Bug fixes:** Fixes for bugs in the original Amiga game.
+-   **Two soundtracks:** Includes both the original Amiga soundtrack and the complete arcade soundtrack (via MD+), with two arcade tracks that were omitted from the original Amiga version.
+-   **Bug fixes:** Fixes for well-known bugs in the original Amiga game.
 
-The goal is simple: keep everything that makes the Amiga version such a great home conversion, while giving it the presentation, soundtrack and controls it deserves.
+For the full list, see [Detailed feature list](#detailed-feature-list).
 
 ## How to build
 
@@ -29,9 +29,9 @@ Choose the build method that suits your system. They all produce the same ROM, a
 | File or tool | Required? | What it provides |
 |---|---|---|
 | Amiga disk image `Ikari Warriors (1988)(Elite)[cr Flashtro][f 680x0 Flashtro][t +12 Flashtro].adf`, 901,120 bytes, SHA-1 `13bc8fe4c35ed69cb55c651da21989ee593d4209` | Yes | The game graphics, level, sounds, music, pictures and text |
-| Arcade ROM set `ikari.zip` (containing `p7.3b`) | Optional | The arcade text font. Without it, the Amiga font is used (with thinner letters) |
+| Arcade ROM set `ikari.zip` (containing `p7.3b`) | Optional | The arcade text font (the Amiga font is used without it) and the five arcade tracks for MD+ |
 | A Genesis ROM containing the Sega logo: Altered Beast (USA, Europe), Forgotten Worlds (World) v1.1 or Rambo III (World) v1.1 | Optional | The Sega logo animation at power-on. Without it, the logo screen is about two seconds of black |
-| [MAME](https://www.mamedev.org/) and `ikari.zip` | Optional; required for MD+ | The five arcade tracks, recorded from your own ROM set with MAME and saved as audio files for MD+ |
+| [MAME](https://www.mamedev.org/) | Only for MD+ | Records the arcade tracks from `ikari.zip` and saves them as audio files |
 
 The build checks the Amiga disk image's SHA-1 and reports if it does not match the expected version.
 
@@ -47,13 +47,7 @@ Download the latest release ZIP from this repository's Releases page and unzip i
 
 The build writes the ROM as `ikari.md`. The `ikari_work` folder left by the build contains data extracted from your disk image; do not share it.
 
-### Arcade music (MD+)
-
-MD+ lets a Genesis game play CD-quality tracks through a compatible flash cart or emulator. Add `--mdplus` (`-MdPlus` on Windows) along with your `ikari.zip`. MAME records the five arcade tracks from your ROM set, and the build saves them as `ikari_mdplus_01.wav` through `ikari_mdplus_05.wav`, plus a `.cue` file named after the ROM. Keep these files in the same folder as the ROM.
-
-MD+ works in RetroArch's Genesis Plus GX core and on flash carts that support it, such as the MegaSD and Mega EverDrive Pro. On Windows you need to download MAME yourself; see [Windows](#windows).
-
-The Options screen then shows a MUSIC setting (Amiga or arcade).
+**Arcade music (optional):** to also get the arcade soundtrack through MD+, add `--mdplus` (`-MdPlus` on Windows) to the command, together with `--arcade ikari.zip`. MAME records the five arcade tracks from your ROM set, and the build saves them next to the ROM as `ikari_mdplus_01.wav` through `ikari_mdplus_05.wav`, plus a `.cue` file named after the ROM. Keep these files in the same folder as the ROM. The macOS, Ubuntu and Docker routes take care of MAME for you; on Windows you download it yourself (see [Windows](#windows)).
 
 ### Docker
 
@@ -144,23 +138,23 @@ Get-ChildItem ikari_mdplus_0*.wav | Select-Object Name, Length
 
 -   **Smooth, responsive play:** The game is drawn at a smooth 60 fps with no screen tearing, and it plays at the original Amiga PAL speed, so you get modern smoothness without changing how the game feels. In our latency tests, the game responds to input about one frame sooner than the Amiga did.
 -   **Enhanced resolution:** The playfield uses the Genesis' full 224-line vertical resolution, up from 192 lines in the original Amiga version. This 17% increase brings it much closer to the arcade original's 256-line playfield, without changing game logic or gameplay.
--   **Arcade-style lives and credits:** Each player starts with 3 lives and 3 credits, as in the arcade. The first credit starts the game and the other two let you continue after a game over. The Amiga version instead gave each player a flat 7 lives (the first life plus 6 extra).
+-   **Arcade-style lives and credits:** Each player starts with 3 lives and 3 credits, as in the arcade. The Amiga version instead gave each player a flat 7 lives.
 -   **Drop-in co-op:** Player 2 can join at any time by pressing START on pad 2.
 -   **More room in two-player games:** As in the arcade, the lead player can keep walking up the screen while their partner holds the scroll. In the Amiga version, the lead player could not move past the scroll line.
 
 ### Arcade presentation
 
--   The arcade **title sequence**, including the soldiers and their muzzle flashes, the IKARI reveal and the WARRIORS slide-in.
--   The arcade **level-start sequence**, with the soldiers walking in from below.
--   A **BEST 10 high-score table** with name entry, saved to SRAM. Reset it in the Options menu.
--   A full **attract loop**: title, high scores, then demo gameplay, in time with the music.
+-   The arcade **title sequence**, including the soldiers' muzzle flashes, the IKARI reveal and the WARRIORS slide-in.
+-   The arcade **level-start sequence**, with a screen wipe as the soldiers walk in from below.
+-   The **BEST 10 high-score table** with name entry, saved to SRAM. Reset it in the Options menu.
+-   A full **attract loop**: title, high scores, then demo gameplay.
 -   **Choice of look:** If you supply `ikari.zip`, the text uses the arcade's font. In Options, you can also choose Amiga or arcade colors for the text and for the background of the high-score table and level-start screen.
 -   An **overscan** setting to choose between the full picture and a cropped view for CRT displays.
 
 ### Sound
 
 -   **Amiga music:** all three tracks (Main Theme, Game Over and Name Entry).
--   **Arcade music:** all five tracks (Main Theme, Game Over, Title Theme, Name Entry and Gate Battle) through [MD+](#arcade-music-md), on hardware and emulators that support it. Without MD+, the game only uses the Amiga music.
+-   **Arcade music:** all five tracks (Main Theme, Game Over, Title Theme, Name Entry and Gate Battle) through MD+, which lets a Genesis game play CD-quality tracks. It works in RetroArch's Genesis Plus GX core and on flash carts that support it, such as the MegaSD and Mega EverDrive Pro. Build with `--mdplus` (see [How to build](#how-to-build)); the Options screen then shows a MUSIC setting (Amiga or arcade). Without MD+, the game only uses the Amiga music.
 -   Recreated **arcade sound effects** missing from the Amiga version, including the tank engine, the plane dive in the cutscene and the tank boarding sound.
 -   A **music test** and a **sound test** in Options.
 
@@ -169,7 +163,7 @@ Get-ChildItem ikari_mdplus_0*.wav | Select-Object Name, Length
 -   **Bazooka soldiers almost never fired.** The Amiga game's random number generator depends on where the video beam is when it is called. In this particular spot, the second chance roll failed every time. In our tests, three rocket soldiers on screen fired nothing in 2,100 game ticks. They now fire at the rate the game's own code asks for.
 -   **The helicopter only shot in 2 of its 8 directions.** The same random-number issue caused this. It now picks from all eight directions.
 -   **Shots could collide with nearby scenery.** Bullets fired vertically while standing next to scenery could hit it unexpectedly, even when the scenery wasn't directly in their path.
--   **Wall gunners.** Two gunners on the gray roof wall near the end stood too high, and gunners standing on top of walls could not shoot out through the wall beneath them. They are now placed correctly and can fire in all directions.
+-   **Wall gunners.** Two gunners on the gray roof wall near the end could not shoot out through the wall beneath them. They are now placed correctly and can fire in all directions.
 -   **Corrupted tank graphics.** The Amiga game's data has damaged frames. Driving the red tank up, down or diagonally displayed corrupt frames. We rebuilt them from the blue tank's complete set, so the tank looks right in all eight directions.
 -   **Corrupted pixels.** More damaged bytes in the game's graphics data left black specks in the dirt and next to enemy soldiers' legs. These have been corrected.
 
