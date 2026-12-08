@@ -52,4 +52,4 @@ if [ "$WORK" != "$SRC" ]; then
 fi
 echo "---"
 ls -l "$SRC/$out"
-if [ "$mdplus" = 1 ]; then ls -l "$SRC/$(dirname "$out")"/ikari_mdplus_0*.wav; fi
+if [ "$mdplus" = 1 ]; then ls -l "$SRC/$(dirname "$out")"/ikari_mdplus_0*.wav "$SRC/${out%.md}.cue"; fi

@@ -170,6 +170,7 @@ Write-Host '---'
 $dir = Split-Path -Parent $outP
 $files = @(Get-Item -LiteralPath $outP)
 $files += @(Get-ChildItem -Path (Join-Path $dir 'ikari_mdplus_0*.wav') -ErrorAction SilentlyContinue)
+$files += @(Get-ChildItem -Path (Join-Path $dir (([System.IO.Path]::GetFileNameWithoutExtension($outP)) + '.cue')) -ErrorAction SilentlyContinue)
 $files | Select-Object Name, Length | Format-Table -AutoSize
 $md5 = [System.Security.Cryptography.MD5]::Create()
 $fs = [System.IO.File]::OpenRead($outP)

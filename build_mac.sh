@@ -36,4 +36,4 @@ python3 byo/build_ikari.py "$@" $extra
 
 echo "---"
 ls -l "$out"
-if [ "$mdplus" = 1 ]; then ls -l "$(dirname "$out")"/ikari_mdplus_0*.wav; fi
+if [ "$mdplus" = 1 ]; then ls -l "$(dirname "$out")"/ikari_mdplus_0*.wav "${out%.*}.cue"; fi
