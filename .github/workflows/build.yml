@@ -156,7 +156,7 @@ jobs:
           cp engine-artifact/ikari_engine.bin "dist/$name/engine/"
           [ "$(sha256sum "dist/$name/engine/ikari_engine.bin" | cut -d' ' -f1)" = "${{ needs.engine.outputs.sha256 }}" ]
           python3 "dist/$name/byo/build_ikari.py" --help > /dev/null
-          (cd dist && zip -qr -X "$name.zip" "$name" && sha256sum "$name.zip" > "$name.zip.sha256")
+          (cd dist && zip -qr -X "$name.zip" "$name")
           echo "NAME=$name" >> "$GITHUB_ENV"
 
       - name: Make the draft release
@@ -179,5 +179,5 @@ jobs:
           Engine SHA-256: \`${{ needs.engine.outputs.sha256 }}\`
           EOF
           gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Ikari Warriors for Mega Drive $VERSION" \
-            --notes-file notes.md "dist/$NAME.zip" "dist/$NAME.zip.sha256"
+            --notes-file notes.md "dist/$NAME.zip"
           echo "Draft release $tag created: open the Releases page, check it and publish it." >> "$GITHUB_STEP_SUMMARY"
