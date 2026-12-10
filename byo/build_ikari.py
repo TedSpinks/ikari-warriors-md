@@ -21,6 +21,8 @@ DISK_SHA1 = '13bc8fe4c35ed69cb55c651da21989ee593d4209'
 RECIPE = 'byo/recipe_flashtro_only.json'
 
 # Files of the repository the build reads (relative to the repository root).
+# the generated tables the engine is compiled against (they hold no game data); the release ships them in engine/iface/
+IFACE = ['gdata.h', 'scrdata.h', 'cutdata.h', 'gptr.c', 'gptr_scr.c', 'gptr_cut.c', 'gptr_snd.c']
 DEMO = ['build.sh', 'main28.c', 'b3.c', 'screens.c', 'snd.c', 'snddrv.c', 'demoai.c', 'demoai.h', 'demorec.h', 'font.h', 'game.h',
         'hot.s', 'sprites.s', 'gen_cutscene.py', 'gen_data.py', 'gen_demorec.py', 'gen_offsets.py', 'gen_screens.py',
         'gen_snd.py', 'mkinc.py', 'synth_noise.py', 'music/amus.py', 'music/mkxgm.py',
@@ -232,7 +234,16 @@ def main():
                  [py, 'gen_snd.py'], [py, 'gen_screens.py'], [py, 'gen_cutscene.py'],
                  [py, os.path.join(W, 'byo/mkblock.py'), lay, 'data_block.bin', 'gdata.c', 'scrdata.c', 'cutdata.c', 'snddata.c'],
                  [py, os.path.join(W, 'byo/inject.py'), eng, 'data_block.bin', lay, os.path.join(W, 'ikari.md')]]
-        for st in steps:
+        for st in steps[:7]:
+            run(st, cwd=D, what=os.path.basename(st[1]))
+        # the engine was compiled against these generated tables (cell numbers, counts, pointer tables): data made from other tables
+        # would be read at the wrong places (seen: the title's bullet tip and muzzle flashes drawn from the wrong cells)
+        txt = lambda f: open(f, 'rb').read().replace(b'\r\n', b'\n')   # Python writes CRLF on Windows
+        bad = [n for n in IFACE if txt(os.path.join(D, n)) != txt(os.path.join(ROOT, 'engine', 'iface', n))]
+        if bad:
+            die('the data made from your files does not match the prebuilt engine (%s differ from engine/iface/). '
+                'The engine must be built again from this repository (see byo/README_BYO.md).' % ', '.join(bad))
+        for st in steps[7:]:
             run(st, cwd=D, what=os.path.basename(st[1]))
         out = 'linked'
     if 'linked' not in out:

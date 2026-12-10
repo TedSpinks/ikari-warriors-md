@@ -5,6 +5,6 @@ extern const u32 *const p_sega_tiles; extern const u16 *const p_sega_pal; extern
 #define SCR_FONT_CELL 1
 #define SCR_NFONT 45
 #define TITLE_CELL 46
-#define TITLE_NCELLS 379
-#define BUL_CELL 413
-#define FLASH_CELL 417
+#define TITLE_NCELLS 380
+#define BUL_CELL 414
+#define FLASH_CELL 418
