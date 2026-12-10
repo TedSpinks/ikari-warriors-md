@@ -62,7 +62,7 @@ def fit_picture(px, title):
         c1 = a[156:165, 6:17].copy()            # the two (c) signs (the build keeps them and redraws the text)
         c2 = a[177:186, 6:17].copy()
         a[87:151, 24:38] = 4                    # the old bullet place: the picture's grey
-        a[152:189, 0:250] = 4                   # text lines and the old logo place
+        a[152:189, 0:240] = 4                   # text lines and the old logo place (the old text ends at x 198; the Elite logo starts at x 247)
         a[94:158, 18:32] = bullet
         a[178:189, 40:89] = logo
         a[167:176, 2:13] = c1
