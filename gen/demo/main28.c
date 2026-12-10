@@ -382,7 +382,7 @@ static void fire_shot(struct player *p,int d){
   }
   if(i<0) return;
   struct bullet *b=&p->b[i];
-  b->on=kind; b->age=p->range; if(kind==4) b->age=60;
+  b->on=kind; b->age=p->range; if(p->intank) if(p->fb) b->age=60;   /* Amiga $bc2e: with B a tank shell has range 60, also together with F */
   if(p->intank){ b->x=p->x+8+dir_dx(d)*14; b->y=p->y+4+dir_dy(d)*12; }
   else { b->x=p->x+ofs_x(d); b->y=p->y+ofs_y(d); }
   p->bdx[i]=dir_dx(d)*6; p->bdy[i]=dir_dy(d)*6;
@@ -677,7 +677,7 @@ static void tick_player(struct game *g,struct player *p){
     if(endf==0) if(kind!=2) if(kind!=5) if(kind!=6){ int cell; if(terrain(g,b->x+8,b->y+8,&cell)&1){ if(b->age>4) b->age=4; } }   /* a bullet stopped by the ground ends (splash) like one at the end of its range */
     if(endf==0) b->age -= 4;
     if(endf==0) if(b->age<=0){ b->on=8; if(kind>=3) b->on=0;    /* every arcade bullet ends with sound $98 */
-      if(kind>=3){ int cell; int at=terrain(g,b->x+8,b->y+8,&cell); if(at&8) destroy_wall(g,cell,p); if(at&16) destroy_fort(g,cell,p); explode(g,p,b->x,b->y); if(kind==4) blast_req(g,b->x,b->y); }   /* a blast on a wall blows it up ($10484); the B shell adds a big blast */
+      if(kind>=3){ int cell; int at=terrain(g,b->x+8,b->y+8,&cell); if(at&8) destroy_wall(g,cell,p); if(at&16) destroy_fort(g,cell,p); explode(g,p,b->x,b->y); }   /* a blast on a wall blows it up ($10484); the big blast with B comes when the small explosion's 3 frames are over (see the explosion animation below) */
       if(kind>=3) continue; }
     if(b->y < -16) b->on=0;
     if(b->y > 230) b->on=0;
@@ -691,7 +691,7 @@ static void tick_player(struct game *g,struct player *p){
     if(p->burn==0){ blast_req(g,p->bx+8,p->by+3); if(p->intank){ p->intank=0; p->inv=-1; } }   /* $8968: at the end of the 70 ticks the tank blows up with the big blast ($1127e), a player still inside is thrown out and dies ($10eca) */
   }
   /* explosion animation: frames 0,1,2, one per tick */
-  if(p->ex.on){ p->ex.t++; if(p->ex.t>=3) p->ex.on=0; }
+  if(p->ex.on){ p->ex.t++; if(p->ex.t>=3){ p->ex.on=0; if(p->fb) blast_req(g,p->ex.x,p->ex.y); } }   /* Amiga $8650..$8692: after the 3 frames of the small explosion (grenade or tank shell), if B is on the big blast ($1127e) starts at its centre */
   p->ewant=p->ex.t; if(p->ewant>2) p->ewant=2;
   /* pickups */
   { int m=items_a(g,p->x,p->y);   /* hot.s: bit k = pickup k touched */
