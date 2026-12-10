@@ -92,6 +92,8 @@ Every tool version is pinned in `Dockerfile.engine` (Ubuntu 24.04.5 from a dated
 The engine is compiled against `engine/iface/` (constants, counts and pointer tables that say where the data goes, with no data in them) and linked with `engine/data_layout.json`. `byo/build_ikari.py` then adds the data block made from your own files.
 
 ### Making a release (maintainers)
+The full procedure, with the checks and the things that have gone wrong before, is in `byo/README_RELEASING.md`. In short:
+
 1. Change the code on a branch and open a pull request. The Build workflow builds the engine and attaches it to the run (Artifacts).
 2. Download it into `engine/`, build the finished ROM with all the optional inputs, and put the ROM's MD5 in the table in `README.md`. Record the engine it was made with: `sha256sum engine/ikari_engine.bin > engine/engine.sha256`. Push both to the branch. The workflow's "Is the release ready?" step then stops warning.
 3. Set `VERSION` to the new number, and merge. The workflow builds the engine again, checks that it is the recorded one, and makes a draft release with the download ZIP (`ikari-warriors-md-VERSION.zip`, engine included).
