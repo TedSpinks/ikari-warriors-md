@@ -55,7 +55,7 @@ Your files are read from the folder you mount, and the ROM is written there too.
 Open a terminal in the unzipped folder (on Windows, use PowerShell: in File Explorer, click the address bar, type `powershell` and press Enter). Build the image once:
 
 ``` sh
-docker build -t ikari-md .
+docker build --platform linux/amd64 -t ikari-md .
 ```
 
 Then build the ROM (the same command works on macOS, Linux and Windows PowerShell):
@@ -136,13 +136,12 @@ Then [check the result](#check-the-result).
 
 ### Check the result
 
-Every build prints the ROM's size (**786,432 bytes**) and its MD5. The ROM is named `ikari.md`. The `ikari_work` folder left by the build contains data extracted from your disk image; do not share it. With the Flashtro disk, `ikari.zip` and the Altered Beast logo, you should get:
+Every build prints the ROM's size (**786,432 bytes**) and its MD5. The ROM is named `ikari.md`. The `ikari_work` folder left by the build contains data extracted from your disk image; do not share it. The ROM should be the same on macOS, Windows and Linux, and in Docker. Its MD5 should be:
+```
+ac11455b95186490835b5785d684a02b
+```
 
-| Build | MD5 |
-|---|---|
-| Normal | `6d5023302219932e7437d8948ad5f78e` |
-
-The results should be the same on macOS, Windows and Linux, and in Docker. Without `ikari.zip` or a Sega ROM, the ROM bytes differ (different font or black logo screen), but the game is otherwise the same.
+Without `ikari.zip` or a Sega ROM, the ROM bytes differ (different font or black logo screen) and the MD5 will be different, but the game is otherwise the same.
 
 With `--mdplus`, the five music files should be 12,719,660, 736,220, 2,838,908, 5,571,932 and 6,973,724 bytes. Their checksums can differ slightly between machines, so compare the sizes. The build lists the files and their sizes when it finishes.
 

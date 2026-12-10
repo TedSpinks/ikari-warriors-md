@@ -1,5 +1,4 @@
 import sys,json
-sys.path.insert(0,'@WORK@/scripts')
 import render_map
 # map tokens >= $ED expand to (n+2) tiles, n from the token table: the original's row renderer ($e2a6/$f37e/$f48a) draws n+1 tiles
 # in its loop and one more in the caller. render_map.rowtiles drew n+1, so walls came out one tile short and the leftover token

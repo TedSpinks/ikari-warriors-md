@@ -16,7 +16,7 @@ Nothing is uploaded or fetched; the work folder holds the extracted data and is 
 import argparse, hashlib, io, json, os, re, shutil, subprocess, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)          # repository root (byo/, gen/, scripts/ live here)
+ROOT = os.path.dirname(HERE)          # repository root (byo/, gen/ live here)
 DISK_SHA1 = '13bc8fe4c35ed69cb55c651da21989ee593d4209'
 RECIPE = 'byo/recipe_flashtro_only.json'
 
@@ -25,12 +25,11 @@ RECIPE = 'byo/recipe_flashtro_only.json'
 IFACE = ['gdata.h', 'scrdata.h', 'cutdata.h', 'gptr.c', 'gptr_scr.c', 'gptr_cut.c', 'gptr_snd.c']
 DEMO = ['build.sh', 'main28.c', 'b3.c', 'screens.c', 'snd.c', 'snddrv.c', 'demoai.c', 'demoai.h', 'demorec.h', 'font.h', 'game.h',
         'hot.s', 'sprites.s', 'gen_cutscene.py', 'gen_data.py', 'gen_demorec.py', 'gen_offsets.py', 'gen_screens.py',
-        'gen_snd.py', 'mkinc.py', 'synth_noise.py', 'music/amus.py', 'music/mkxgm.py',
+        'gen_snd.py', 'mkinc.py', 'synth_noise.py', 'render_map.py', 'music/amus.py', 'music/mkxgm.py',
         'data/sound/noise_params_a5.json', 'data/sound/noise_params_b0.json', 'demo_rec/rec1.srm', 'demo_rec/rec2.srm',
         'cutscene_src/cs_ent.json']
 FILES = (['gen/demo/' + f for f in DEMO] +
-         ['gen/m68klink.py', 'gen/snd/drv_xgm2.bin', 'gen/snd/jt/sgdk/xgm2tool/format/LoopFix.java', 'gen/rt/rt_mot.s',
-          'scripts/render_map.py'] +
+         ['gen/m68klink.py', 'gen/snd/drv_xgm2.bin', 'gen/snd/jt/sgdk/xgm2tool/format/LoopFix.java', 'gen/rt/rt_mot.s'] +
          ['byo/' + f for f in ('extract.py', 'inject.py', 'render_sfx.py', 'sfx_frames.json', 'extract_arcade.py',
                                'arcade_font_fallback.py', 'mot2gas.py', 'extract_sega_logo.py', 'segalogo_unpack.py', 'recipe_flashtro_only.json',
                                'render_tracks.py', 'mame_inject.lua', 'mdtracks.py', 'mkblock.py')])

@@ -57,7 +57,7 @@ jobs:
           if bad:
               print('\n'.join('::error::' + b for b in bad)); sys.exit(1)
           PY
-          python3 -m compileall -q byo gen scripts
+          python3 -m compileall -q byo gen
           for f in *.sh; do bash -n "$f"; done
           python3 byo/build_ikari.py --help > /dev/null
 
@@ -95,8 +95,8 @@ jobs:
           problems=""
           if grep -q 'MD5_NORMAL' README.md; then
             problems="${problems}README.md still has the MD5_NORMAL placeholder instead of the finished ROM's MD5.\n"
-          elif ! grep -Eq '^\| Normal \| `[0-9a-f]{32}` \|' README.md; then
-            problems="${problems}README.md has no MD5 in the 'Normal' row of the results table.\n"
+          elif ! grep -Eq '^[0-9a-f]{32}$' README.md; then
+            problems="${problems}README.md has no MD5 (a line with just 32 hex characters) under 'Check the result'.\n"
           fi
           recorded=""
           [ -f engine/engine.sha256 ] && recorded=$(cut -d' ' -f1 engine/engine.sha256)

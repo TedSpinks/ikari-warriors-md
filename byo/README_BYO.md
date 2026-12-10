@@ -54,11 +54,11 @@ python3 byo/build_ikari.py YOUR_DISK.adf --arcade ikari.zip
 
 ### With Docker (if you would rather not run a script that installs things)
 ```
-docker build -t ikari-md .
-docker run --rm -v "$PWD":/data ikari-md /data/YOUR_FLASHTRO_DISK.adf --out /data/ikari.md [--arcade /data/ikari.zip] [--sega /data/ROM.zip] [--mdplus]
+docker build --platform linux/amd64 -t ikari-md .
+docker run --rm --platform linux/amd64 -v "$PWD":/data ikari-md /data/YOUR_FLASHTRO_DISK.adf --out /data/ikari.md [--arcade /data/ikari.zip] [--sega /data/ROM.zip] [--mdplus]
 ```
 Run both from the release folder, with your disk (and optional ROMs) in the folder you mount at `/data`. Nothing is installed on your computer: the image holds Python, Java and (unless you build with `--build-arg WITH_MAME=no`) MAME; your files are read from the mounted folder and the ROM is written next to them. Your own files are kept out of the image (`.dockerignore` leaves out disks, zips and ROMs), but do not share an image you built from a folder that holds them anyway.
-What is pinned: the base image by digest (the exact Ubuntu 24.04 image, for Intel/AMD and Apple Silicon), the tune tool (it ships in the release and is checked against a SHA-256), and the game code (prebuilt). The Ubuntu packages (Python, numpy, scipy, Pillow, Java, MAME) come from the Ubuntu 24.04 archive as it is on the day you build; within one Ubuntu release the archive only gets bug and security fixes. Each build writes the exact versions it got to `/etc/ikari-versions` (`docker run --rm --entrypoint cat ikari-md /etc/ikari-versions`), and the MD5 above tells you whether the result is right.
+What is pinned: the base image by digest (the exact Ubuntu 24.04 image, for Intel/AMD and Apple Silicon), the tune tool (it ships in the release and is checked against a SHA-256), and the game code (prebuilt). The Ubuntu packages (Python, numpy, scipy, Pillow, Java, MAME) come from the Ubuntu 24.04 archive as it is on the day you build; within one Ubuntu release the archive only gets bug and security fixes. Each build writes the exact versions it got to `/etc/ikari-versions` (`docker run --rm --platform linux/amd64 --entrypoint cat ikari-md /etc/ikari-versions`), and the MD5 above tells you whether the result is right.
 For developers, `Dockerfile.engine` builds the game code with every tool version pinned: see "Building the engine yourself" below.
 
 ### Check the result by file size
@@ -84,8 +84,8 @@ Windows (PowerShell, any version): `Get-ChildItem ikari.md, ikari_mdplus_0*.wav 
 ### Building the engine yourself
 The release download already contains the engine (`engine/ikari_engine.bin`). It is made by this repository's Build workflow (`.github/workflows/build.yml`) in the container that `Dockerfile.engine` describes. If you cloned the repository instead of downloading a release, build the engine first. It needs no disk image and no game files:
 ```
-docker build -f Dockerfile.engine -t ikari-md-engine .
-docker run --rm -v "$PWD/engine":/out ikari-md-engine --out /out
+docker build --platform linux/amd64 -f Dockerfile.engine -t ikari-md-engine .
+docker run --rm --platform linux/amd64 -v "$PWD/engine":/out ikari-md-engine --out /out
 ```
 `Dockerfile.engine` fixes the two tools that shape the engine (Ubuntu 24.04, Intel/AMD image, which runs under emulation on Apple Silicon; clang/LLVM 18.1.3, GNU as 2.42; the build stops if clang or as are not those versions). If a bug fix within Ubuntu 24.04 ever changes the compiled engine, its SHA-256 changes and the release workflow stops until it is checked again (see `byo/README_RELEASING.md`). Without Docker: `python3 byo/build_engine.py`, which needs clang with the m68k target, `llvm-objdump` and GNU as for the 68000. Other tool versions give a different compiled engine and so a different ROM MD5.
 
