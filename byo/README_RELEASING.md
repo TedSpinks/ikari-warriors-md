@@ -19,11 +19,11 @@ The engine, and so its SHA-256 and the finished ROM's MD5, changes when you chan
 
 - the game code and its build inputs in `gen/` (C, 68000 assembly, the generated tables in `engine/iface/`),
 - `byo/build_engine.py`, `byo/mot2gas.py` and the other scripts the engine job runs,
-- `Dockerfile.engine` (the pinned build container).
+- `Dockerfile.engine` (the build container), and, rarely, a bug-fix update to clang or GNU as in Ubuntu 24.04.
 
 It does not change for edits to `README.md`, the build scripts for players (`build_mac.sh`, `build_linux.sh`, `build_windows.ps1`), `byo/build_ikari.py`, the other docs or the workflow. Those need no new engine hash. They still need a push, and a new draft release if players are to get them.
 
-The same source always gives the same engine. If two runs of the same commit give different hashes, stop: something in the build is not pinned.
+The same source normally gives the same engine. The engine container takes clang and GNU as from Ubuntu 24.04's normal archive, so a rare bug-fix update to one of them can change the engine without any change here: the release check then fails with "The engine changed". That is not an error in the code; build the ROM with the new engine, check it, and record the new MD5 and SHA-256 as in steps 3-5. If two runs of the same commit, made minutes apart, give different hashes, stop: something in the build is not reproducible.
 
 ## Steps
 

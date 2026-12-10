@@ -70,7 +70,7 @@ With arcade music, add `--mdplus`:
 docker run --rm --platform linux/amd64 -v "${PWD}:/data" ikari-md "/data/YOUR_DISK.adf" --arcade /data/ikari.zip --sega "/data/Altered Beast (USA, Europe).zip" --out /data/ikari.md --mdplus
 ```
 
-The image is the Intel / AMD (amd64) one on every computer; on Apple Silicon and other ARM computers Docker runs it through emulation, with the same result. Everything in it is pinned: the base image by digest, and every Ubuntu package from a dated snapshot of the Ubuntu archive, so you get the same tools whenever you build. Each build records the exact versions, which you can read with:
+The image is the Intel / AMD (amd64) one on every computer; on Apple Silicon and other ARM computers Docker runs it through emulation, with the same result. The base image is pinned by digest, and the Ubuntu packages come from the Ubuntu 24.04 archive, which only gets bug and security fixes. Each build records the exact versions it got, which you can read with:
 
 ``` sh
 docker run --rm --platform linux/amd64 --entrypoint cat ikari-md /etc/ikari-versions
