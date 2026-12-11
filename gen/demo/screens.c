@@ -73,7 +73,7 @@ static void ctl_def1(struct pctl *c){
   c->c3[0]=0; c->c3[1]=1; c->c3[2]=2;                         /* fire up A, fire forward B, grenade C */
   c->c6[0]=2; c->c6[1]=5; c->c6[2]=6; c->c6[3]=0; c->c6[4]=0; c->c6[5]=0;   /* fire C, grenade Z, spare MODE (fire and grenade choose among C Z MODE; the aim buttons are fixed: X left, Y up, A down, B right) */
 }
-static void ctl_defaults(void){ ctl_def1(&PS->ct[0]); ctl_def1(&PS->ct[1]); PS->music=0; PS->tmus=1; PS->tsfx=1; PS->rdone=0; PS->rhold=0; PS->ovs=1; }
+static void ctl_defaults(void){ ctl_def1(&PS->ct[0]); ctl_def1(&PS->ct[1]); PS->music=1; PS->tmus=1; PS->tsfx=1; PS->rdone=0; PS->rhold=0; PS->ovs=1; }
 /* SRAM bytes 100..125: 'C', music, 2 x (6-button enabled, auto fire, 3 + 6 assignments), 16-bit sum */
 static void ctl_wb(int *o,unsigned *sum,int v){ sram_wb(*o,v); *sum+=v; (*o)++; }
 static void ctl_save(void){
@@ -852,7 +852,6 @@ static void opt2_hint(int sel,int showm){
 static void opt2_draw(int sel,int showm,int n){ for(int i=0;i<n;i++) opt2_row(i,sel,showm); opt2_hint(sel,showm); }
 static int options_new(void){
   int showm=mdp_present();
-  if(showm==0) PS->music=0;
   int n=8; if(showm) n=9;
   if(PS->tmus>mtest_max(showm)) PS->tmus=1;
   int sel=0; PS->rdone=0; PS->rhold=0;

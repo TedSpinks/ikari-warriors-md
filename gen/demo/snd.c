@@ -123,7 +123,7 @@ void snd_music(int t){
   if(t==0) gate_key=0;
   if(t<0){ mdp_stop(); if(snd_ok) snd_cmd_play(0,0); return; }
   { int tr=0; if(t==0) tr=1; if(t==2) tr=2; if(t==1) tr=4;   /* main song, game over, name entry: the arcade recordings when MD+ plays them */
-    if(tr) if(mdp_st>=2) if(PS->music==1){ if(snd_ok) snd_cmd_play(0,0); if(mdp_play(tr)) return; } }   /* OPTIONS > MUSIC: ARCADE plays the MD+ tracks, AMIGA (default) the built-in tunes */
+    if(tr) if(mdp_st>=2) if(PS->music==1){ if(snd_ok) snd_cmd_play(0,0); if(mdp_play(tr)) return; } }   /* MUSIC = ARCADE (the default) plays the MD+ track; if MD+ or its tracks are missing, or MUSIC = AMIGA, the built-in tune plays */
   mdp_stop();
   if(snd_ok==0) return;
   const u8 *s=p_snd_mus[t];
