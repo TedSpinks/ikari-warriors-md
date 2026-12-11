@@ -138,7 +138,7 @@ Then [check the result](#check-the-result).
 
 Every build prints the ROM's size (**786,432 bytes**) and its MD5. The ROM is named `ikari.md`. The `ikari_work` folder left by the build contains data extracted from your disk image; do not share it. The ROM should be the same on macOS, Windows and Linux, and in Docker. Its MD5 should be:
 ```
-ac11455b95186490835b5785d684a02b
+4c94119ce701cab9221ce708e99622c5
 ```
 
 Without `ikari.zip` or a Sega ROM, the ROM bytes differ (different font or black logo screen) and the MD5 will be different, but the game is otherwise the same.
