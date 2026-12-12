@@ -16,7 +16,7 @@
    ```
 9. Commit `README.md` and `engine/engine.sha256`, and push to `main`.
 10. Wait for the Build workflow. Both jobs pass and a **draft** release appears on the Releases page.
-11. Download `ikari-warriors-md-VERSION.zip` from the draft (not the "Source code" links), unzip it, and build the ROM from it. Check the MD5 matches the README.
+11. Download `ikari-warriors-amiga-md-VERSION.zip` from the draft (not the "Source code" links), unzip it, and build the ROM from it. Check the MD5 matches the README.
 12. Click **Publish release**.
 
 If step 10's release job fails with "The engine changed", repeat from step 4 with the engine from that run.

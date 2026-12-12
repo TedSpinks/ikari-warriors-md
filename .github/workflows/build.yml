@@ -149,7 +149,7 @@ jobs:
       - name: Assemble the download
         run: |
           set -eu
-          name="ikari-warriors-md-$VERSION"
+          name="ikari-warriors-amiga-md-$VERSION"
           mkdir -p "dist/$name"
           git archive HEAD | tar -x -C "dist/$name"
           mkdir -p "dist/$name/engine"
@@ -178,6 +178,6 @@ jobs:
 
           Engine SHA-256: \`${{ needs.engine.outputs.sha256 }}\`
           EOF
-          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Ikari Warriors for Mega Drive $VERSION" \
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Ikari Warriors Amiga-MD $VERSION" \
             --notes-file notes.md "dist/$NAME.zip"
           echo "Draft release $tag created: open the Releases page, check it and publish it." >> "$GITHUB_STEP_SUMMARY"

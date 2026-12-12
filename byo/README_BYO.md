@@ -96,7 +96,7 @@ The full procedure, with the checks and the things that have gone wrong before, 
 
 1. Change the code on a branch and open a pull request. The Build workflow builds the engine and attaches it to the run (Artifacts).
 2. Download it into `engine/`, build the finished ROM with all the optional inputs, and put the ROM's MD5 in the table in `README.md`. Record the engine it was made with: `sha256sum engine/ikari_engine.bin > engine/engine.sha256`. Push both to the branch. The workflow's "Is the release ready?" step then stops warning.
-3. Set `VERSION` to the new number, and merge. The workflow builds the engine again, checks that it is the recorded one, and makes a draft release with the download ZIP (`ikari-warriors-md-VERSION.zip`, engine included).
+3. Set `VERSION` to the new number, and merge. The workflow builds the engine again, checks that it is the recorded one, and makes a draft release with the download ZIP (`ikari-warriors-amiga-md-VERSION.zip`, engine included).
 4. Look at the draft on the Releases page and publish it.
 
 ### The build steps, if you want to run them by hand
