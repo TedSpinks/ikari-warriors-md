@@ -8,7 +8,7 @@
 
 The **Amiga version** is often regarded as the best home conversion: it looks remarkably close to the arcade original, and its difficulty is better ***balanced for home play***, making it a much more enjoyable experience.
 
-But computer games in 1987 came with compromises. The game was controlled by one-button computer joysticks, and disk loading between screens meant that the title screen, high-score table and attract mode were reduced to bare essentials. Two of the arcade's music tracks were also missing.
+But computer games in 1987 came with compromises. The game was controlled with one-button computer joysticks, and disk loading between screens meant that the title screen, high-score table and attract mode were reduced to bare essentials. Two of the arcade's music tracks were also missing.
 
 This project takes the Amiga version as its foundation, preserving what made it great while restoring missing arcade features and adding some long overdue improvements! Some of the highlights include:
 
@@ -16,7 +16,7 @@ This project takes the Amiga version as its foundation, preserving what made it 
 - **Enhanced resolution:** The playfield now uses the Genesis' full 224-line vertical resolution, up from 192 lines in the Amiga version. This 17% increase brings it much closer to the arcade's 256-line playfield, without changing game logic or gameplay.
 - **Great performance:** The game runs at a rock solid 60 fps and it plays at the original Amiga PAL speed, so you get modern smoothness without changing how the game feels. Input lag is reduced from 2 frames to 1!
 - **Two soundtracks:** Includes both the Amiga soundtrack and the complete arcade soundtrack (via MD+), with two arcade tracks that were missing on Amiga.
-- **Arcade presentation:** The arcade's original intro animations, its high-score table and a fully featured attract mode.
+- **Arcade presentation:** The arcade's intro animations, its high-score table and a fully featured attract mode.
 - **Amiga bug fixes:** Fixes for well-known bugs in the original Amiga game.
 
 For the full list, see [Detailed feature list](#detailed-feature-list).
@@ -199,6 +199,13 @@ The code in this repository is under the [MIT License](LICENSE). The SGDK XGM2 s
 
 The games themselves, including their graphics, music and sounds, are not included and remain the property of their respective owners. You must supply your own copy of the Amiga disk. The arcade ROM set (`ikari.zip`) and the Genesis ROM with the Sega logo are optional, and you must supply your own copies of those too; nothing from them is included here.
 
-## AI Assistance
+## Credits
 
-I built this with Claude, Anthropic's AI assistant. The direction, play-testing, and porting decisions are mine. Claude wrote and debugged the code, build tools, and test scripts, and I reviewed and tested the results.
+Original Amiga Game
+- 68000 code by Mark Bullock, Neil Metcalfe
+- Amignated by R. Frankish
+- Graphics by P. Tattersall
+- Music by J.C. Brooke
+
+AI Assistance
+- I built this port with Claude, Anthropic's AI assistant. The direction, play-testing, and porting decisions are mine. Claude wrote and debugged the code, build tools, and test scripts, and I reviewed and tested the results.
