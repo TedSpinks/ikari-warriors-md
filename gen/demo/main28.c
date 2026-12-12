@@ -975,7 +975,7 @@ static int game_loop(struct game *g){
 
 static void reset(void){
   *(volatile u32*)0xFF0000=0xC0DEFACEu;
-  volatile u32 *tmss=(volatile u32*)0xA14000; *tmss=0x53454741;
+  if(*(volatile u8*)0xA10001&15){ volatile u32 *tmss=(volatile u32*)0xA14000; *tmss=0x53454741; }   /* TMSS unlock only where the console has one (version register bits 0-3): early models have nothing at $A14000 and BlastEm stops on the write */
   for(int i=0;i<(int)(sizeof regs/2);i++) VDP_CTRL=regs[i];
   load_game_vram(0,0);
   struct game *g=G;
